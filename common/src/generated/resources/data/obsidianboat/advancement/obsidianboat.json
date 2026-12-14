@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "placed_boat": {
+      "trigger": "obsidianboat:boat_in_water"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.obsidianboat.root.description"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "obsidianboat:obsidian_boat"
+    },
+    "title": {
+      "translate": "advancements.obsidianboat.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "placed_boat"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

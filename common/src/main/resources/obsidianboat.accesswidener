@@ -1,0 +1,13 @@
+accessWidener v1 official
+accessible field net/minecraft/world/entity/vehicle/boat/AbstractBoat lastYd D
+accessible field net/minecraft/world/entity/vehicle/boat/AbstractBoat waterLevel D
+extendable method net/minecraft/world/entity/vehicle/boat/AbstractBoat isUnderwater ()Lnet/minecraft/world/entity/vehicle/boat/AbstractBoat$Status;
+accessible method net/minecraft/world/entity/vehicle/boat/AbstractBoat floatBoat ()V
+accessible field net/minecraft/world/entity/vehicle/boat/AbstractBoat oldStatus Lnet/minecraft/world/entity/vehicle/boat/AbstractBoat$Status;
+accessible field net/minecraft/world/entity/vehicle/boat/AbstractBoat status Lnet/minecraft/world/entity/vehicle/boat/AbstractBoat$Status;
+accessible field net/minecraft/world/entity/vehicle/boat/AbstractBoat landFriction F
+accessible field net/minecraft/world/entity/vehicle/boat/AbstractBoat deltaRotation F
+accessible method net/minecraft/world/entity/vehicle/boat/AbstractBoat checkInWater ()Z
+extendable method net/minecraft/world/entity/vehicle/boat/AbstractBoat checkInWater ()Z
+accessible method net/minecraft/world/entity/vehicle/boat/AbstractBoat getStatus ()Lnet/minecraft/world/entity/vehicle/boat/AbstractBoat$Status;
+extendable method net/minecraft/world/entity/vehicle/boat/AbstractBoat floatBoat ()V

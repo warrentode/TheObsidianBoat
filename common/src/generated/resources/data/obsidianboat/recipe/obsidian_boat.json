@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "O": "minecraft:obsidian"
+  },
+  "pattern": [
+    "O O",
+    "OOO"
+  ],
+  "result": {
+    "id": "obsidianboat:obsidian_boat"
+  }
+}

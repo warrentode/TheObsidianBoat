@@ -1,0 +1,66 @@
+plugins {
+    id("dev.nanite.mlp") version("0.7.0")
+    id("java-library")
+    id("maven-publish")
+    id("me.modmuss50.mod-publish-plugin") version "2.1.0"
+    id 'org.jetbrains.gradle.plugin.idea-ext' version '1.0'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+multiLoader.root() {
+    minecraftVersion.set(project.property("minecraft_version"))
+    modID.set(project.property("mod_id"))
+    splitSources.set(true)
+    accessWidenerFile.set(project(":common").file("src/main/resources/${mod_id}.accesswidener"))
+    dataGen {
+        useFabric.set(project(":common").file("src/generated/resources"))
+    }
+    group.set(project.property("maven_group"))
+
+}
+
+publishMods {
+    dryRun = providers.environmentVariable("CURSE_TOKEN").getOrNull() == null
+    changelog = file("./CHANGELOG.md").text
+    version = "${mod_version}"
+    type = STABLE
+
+    def fabricOptions = publishOptions {
+        file = project.provider { project(":fabric").tasks.jar }.flatMap { it.archiveFile }
+        displayName = "${project.name} Fabric ${mod_version}+mc${minecraft_version}"
+        modLoaders.add("fabric")
+    }
+
+    def neoOptions = publishOptions {
+        file = project.provider { project(":neo").tasks.jar }.flatMap { it.archiveFile }
+        displayName = "${project.name} Neo ${mod_version}+mc${minecraft_version}"
+        modLoaders.add("neoforge")
+    }
+
+
+    def curseForgeOptions = curseforgeOptions {
+        accessToken = providers.environmentVariable("CURSE_TOKEN")
+        projectId = "${curse_id}"
+        minecraftVersions.add("${minecraft_version}")
+        client = true
+        server = true
+    }
+
+    curseforge("curseforgeFabric") {
+        from(curseForgeOptions, fabricOptions)
+        requires {
+            slug = "fabric-api"
+        }
+    }
+
+    curseforge("curseforgeNeoForge") {
+        from(curseForgeOptions, neoOptions)
+    }
+}
+
+
+
+
+
+
